@@ -1,0 +1,48 @@
+@using PlatformForBikesAndElectricScooters.Models.Enums
+@model Vehicle
+@{
+    ViewData["Title"] = $"{Model.Brand} {Model.Model}";
+}
+
+<h1>@Model.Brand @Model.Model</h1>
+
+<dl class="row mt-3">
+    <dt class="col-sm-3">Тип</dt>
+    <dd class="col-sm-9">@Model.Type.GetDisplayName()</dd>
+
+    <dt class="col-sm-3">Цена на час</dt>
+    <dd class="col-sm-9">@Model.PricePerHour.ToString("0.00") лв.</dd>
+
+    @if (Model.BatteryLevel.HasValue)
+    {
+        <dt class="col-sm-3">Батерия</dt>
+        <dd class="col-sm-9">@Model.BatteryLevel%</dd>
+    }
+
+    <dt class="col-sm-3">Станция</dt>
+    <dd class="col-sm-9">
+        @if (Model.Station != null)
+        {
+            <a asp-controller="Stations" asp-action="Details" asp-route-id="@Model.StationId">@Model.Station.Name</a>
+            <span class="text-muted">, @Model.Station.Address</span>
+        }
+        else
+        {
+            <span>В движение</span>
+        }
+    </dd>
+
+    <dt class="col-sm-3">Статус</dt>
+    <dd class="col-sm-9">
+        @if (Model.IsAvailable && Model.StationId != null)
+        {
+            <span class="badge text-bg-success">Наличен</span>
+        }
+        else
+        {
+            <span class="badge text-bg-secondary">Недостъпен</span>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Index">&larr; Всички превозни средства</a>
