@@ -1,0 +1,26 @@
+@model List<Station>
+@{
+    ViewData["Title"] = "Станции";
+}
+
+<h1>Станции</h1>
+<p class="text-muted">Изберете станция, за да видите наличните превозни средства.</p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    @foreach (var station in Model)
+    {
+        var available = station.Vehicles.Count(v => v.IsAvailable);
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@station.Name</h5>
+                    <p class="card-text mb-1">@station.Address</p>
+                    <p class="card-text text-muted">Налични: @available от капацитет @station.Capacity</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a class="btn btn-outline-primary btn-sm" asp-action="Details" asp-route-id="@station.Id">Виж превозните средства</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,54 @@
+@using PlatformForBikesAndElectricScooters.Models.Enums
+@model Station
+@{
+    ViewData["Title"] = Model.Name;
+    var vehicles = Model.Vehicles.OrderBy(v => v.Type).ThenBy(v => v.Brand).ToList();
+}
+
+<h1>@Model.Name</h1>
+<p class="mb-1">@Model.Address</p>
+<p class="text-muted">Капацитет: @Model.Capacity · Координати: @Model.Latitude.ToString("0.0000"), @Model.Longitude.ToString("0.0000")</p>
+
+<h2 class="h4 mt-4">Превозни средства на станцията</h2>
+
+@if (vehicles.Count == 0)
+{
+    <p>В момента няма превозни средства на тази станция.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Превозно средство</th>
+                <th>Тип</th>
+                <th>Цена на час</th>
+                <th>Батерия</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vehicle in vehicles)
+            {
+                <tr>
+                    <td>@vehicle.Brand @vehicle.Model</td>
+                    <td>@vehicle.Type.GetDisplayName()</td>
+                    <td>@vehicle.PricePerHour.ToString("0.00") лв.</td>
+                    <td>@(vehicle.BatteryLevel.HasValue ? vehicle.BatteryLevel + "%" : "–")</td>
+                    <td>
+                        @if (vehicle.IsAvailable)
+                        {
+                            <span class="badge text-bg-success">Наличен</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Недостъпен</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index">&larr; Всички станции</a>
