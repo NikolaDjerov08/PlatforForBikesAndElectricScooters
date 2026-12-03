@@ -22,6 +22,18 @@ public class RentalService : IRentalService
             .FirstOrDefaultAsync(r => r.UserId == userId && r.Status == RentalStatus.Active);
     }
 
+    public Task<List<Rental>> GetUserRentalsAsync(string userId)
+    {
+        return context.Rentals
+            .Include(r => r.Vehicle)
+            .Include(r => r.StartStation)
+            .Include(r => r.EndStation)
+            .AsNoTracking()
+            .Where(r => r.UserId == userId)
+            .OrderByDescending(r => r.StartTime)
+            .ToListAsync();
+    }
+
     public async Task<RentalResult> StartRentalAsync(string userId, int vehicleId)
     {
         if (await context.Rentals.AnyAsync(r => r.UserId == userId && r.Status == RentalStatus.Active))

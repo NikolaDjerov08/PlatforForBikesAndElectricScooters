@@ -6,6 +6,8 @@ public interface IRentalService
 {
     Task<Rental?> GetActiveRentalAsync(string userId);
 
+    Task<List<Rental>> GetUserRentalsAsync(string userId);
+
     Task<RentalResult> StartRentalAsync(string userId, int vehicleId);
 
     Task<RentalResult> EndRentalAsync(string userId, int rentalId, int endStationId);

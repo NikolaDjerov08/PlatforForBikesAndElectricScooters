@@ -21,6 +21,12 @@ public class RentalsController : Controller
 
     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
+    public async Task<IActionResult> Index()
+    {
+        var rentals = await rentalService.GetUserRentalsAsync(UserId);
+        return View(rentals);
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Rent(int vehicleId)
