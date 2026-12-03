@@ -45,4 +45,19 @@
     </dd>
 </dl>
 
+@if (Model.IsAvailable && Model.StationId != null)
+{
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form method="post" asp-controller="Rentals" asp-action="Rent" class="mb-3">
+            <input type="hidden" name="vehicleId" value="@Model.Id" />
+            <button type="submit" class="btn btn-primary">Наеми</button>
+        </form>
+    }
+    else
+    {
+        <p><a asp-area="Identity" asp-page="/Account/Login">Влезте</a>, за да наемете това превозно средство.</p>
+    }
+}
+
 <a asp-action="Index">&larr; Всички превозни средства</a>

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PlatformForBikesAndElectricScooters.Data;
 using PlatformForBikesAndElectricScooters.Models;
+using PlatformForBikesAndElectricScooters.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,8 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
+
+builder.Services.AddScoped<IRentalService, RentalService>();
 
 builder.Services.AddControllersWithViews();
 

@@ -1,0 +1,47 @@
+@using PlatformForBikesAndElectricScooters.Models.Enums
+@using PlatformForBikesAndElectricScooters.Services
+@model Rental?
+@{
+    ViewData["Title"] = "Моят наем";
+    var stations = (List<Station>)ViewBag.Stations;
+}
+
+<h1>Моят наем</h1>
+
+@if (Model == null)
+{
+    <p>Нямате активен наем.</p>
+    <a class="btn btn-primary" asp-controller="Vehicles" asp-action="Index">Наеми превозно средство</a>
+}
+else
+{
+    var elapsed = DateTime.UtcNow - Model.StartTime;
+    var currentPrice = RentalService.CalculatePrice(Model.Vehicle.PricePerHour, elapsed);
+
+    <div class="card mb-4" style="max-width: 36rem;">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Vehicle.Brand @Model.Vehicle.Model</h5>
+            <p class="card-text mb-1">@Model.Vehicle.Type.GetDisplayName() · @Model.Vehicle.PricePerHour.ToString("0.00") лв. на час</p>
+            <p class="card-text mb-1">Взето от: @Model.StartStation.Name, в @Model.StartTime.ToLocalTime().ToString("HH:mm")</p>
+            <p class="card-text mb-1">Продължителност: @((int)elapsed.TotalMinutes) мин.</p>
+            <p class="card-text"><strong>Текуща цена: @currentPrice.ToString("0.00") лв.</strong></p>
+        </div>
+    </div>
+
+    <h2 class="h4">Връщане</h2>
+    <form method="post" asp-action="Return" class="row g-2 align-items-end" style="max-width: 36rem;">
+        <input type="hidden" name="rentalId" value="@Model.Id" />
+        <div class="col-8">
+            <label for="stationId" class="form-label">Станция за връщане</label>
+            <select id="stationId" name="stationId" class="form-select">
+                @foreach (var station in stations)
+                {
+                    <option value="@station.Id" selected="@(station.Id == Model.StartStationId)">@station.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-4 d-grid">
+            <button type="submit" class="btn btn-success">Върни</button>
+        </div>
+    </form>
+}
