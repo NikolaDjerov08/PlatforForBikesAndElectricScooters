@@ -1,0 +1,18 @@
+@model StationFormModel
+@{
+    ViewData["Title"] = "Нова станция";
+}
+
+<h1>Нова станция</h1>
+
+<form method="post" asp-action="Create">
+    <partial name="_StationForm" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Добави</button>
+        <a class="btn btn-link" asp-action="Index">Отказ</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

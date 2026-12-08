@@ -1,0 +1,40 @@
+@model List<Station>
+@{
+    ViewData["Title"] = "Управление на станции";
+}
+
+<partial name="_AdminNav" />
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Станции</h1>
+    <a class="btn btn-primary" asp-action="Create">Добави</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Име</th>
+                <th>Адрес</th>
+                <th>Превозни средства</th>
+                <th>Капацитет</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var station in Model)
+            {
+                <tr>
+                    <td>@station.Name</td>
+                    <td>@station.Address</td>
+                    <td>@station.Vehicles.Count</td>
+                    <td>@station.Capacity</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@station.Id">Редактирай</a>
+                        <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@station.Id">Изтрий</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

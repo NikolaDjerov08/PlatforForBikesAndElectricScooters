@@ -1,0 +1,21 @@
+@model Station
+@{
+    ViewData["Title"] = "Изтриване на станция";
+    var blocker = ViewBag.Blocker as string;
+}
+
+<h1>Изтриване</h1>
+
+@if (blocker != null)
+{
+    <div class="alert alert-warning">@blocker</div>
+    <a class="btn btn-link" asp-action="Index">&larr; Назад</a>
+}
+else
+{
+    <p>Сигурни ли сте, че искате да изтриете станция <strong>@Model.Name</strong> (@Model.Address)?</p>
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+        <button type="submit" class="btn btn-danger">Изтрий</button>
+        <a class="btn btn-link" asp-action="Index">Отказ</a>
+    </form>
+}

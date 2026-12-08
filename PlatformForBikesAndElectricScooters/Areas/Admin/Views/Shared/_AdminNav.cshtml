@@ -1,0 +1,12 @@
+@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link @(current == "Vehicles" ? "active" : "")" asp-area="Admin" asp-controller="Vehicles" asp-action="Index">Превозни средства</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(current == "Stations" ? "active" : "")" asp-area="Admin" asp-controller="Stations" asp-action="Index">Станции</a>
+    </li>
+</ul>
