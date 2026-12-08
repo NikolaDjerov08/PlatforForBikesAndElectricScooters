@@ -1,0 +1,18 @@
+@model VehicleFormModel
+@{
+    ViewData["Title"] = "Ново превозно средство";
+}
+
+<h1>Ново превозно средство</h1>
+
+<form method="post" asp-action="Create">
+    <partial name="_VehicleForm" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Добави</button>
+        <a class="btn btn-link" asp-action="Index">Отказ</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

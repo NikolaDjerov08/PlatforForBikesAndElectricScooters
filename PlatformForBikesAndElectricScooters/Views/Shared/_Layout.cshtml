@@ -38,6 +38,12 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Rentals" asp-action="Index">Моите наеми</a>
                             </li>
                         }
+                        @if (User.IsInRole(PlatformForBikesAndElectricScooters.Data.DataSeeder.AdminRole))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-area="Admin" asp-controller="Vehicles" asp-action="Index">Администрация</a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

@@ -1,0 +1,24 @@
+@model Vehicle
+@{
+    ViewData["Title"] = "Изтриване на превозно средство";
+    var hasRentals = ViewBag.HasRentals as bool? ?? false;
+}
+
+<h1>Изтриване</h1>
+
+@if (hasRentals)
+{
+    <div class="alert alert-warning">
+        <strong>@Model.Brand @Model.Model</strong> има наеми и не може да бъде изтрито, за да се запази историята.
+        Можете да го маркирате като недостъпно от <a asp-action="Edit" asp-route-id="@Model.Id" class="alert-link">редакцията</a>.
+    </div>
+    <a class="btn btn-link" asp-action="Index">&larr; Назад</a>
+}
+else
+{
+    <p>Сигурни ли сте, че искате да изтриете <strong>@Model.Brand @Model.Model</strong> (@Model.Type.GetDisplayName())?</p>
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+        <button type="submit" class="btn btn-danger">Изтрий</button>
+        <a class="btn btn-link" asp-action="Index">Отказ</a>
+    </form>
+}

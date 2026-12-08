@@ -1,0 +1,18 @@
+@model VehicleFormModel
+@{
+    ViewData["Title"] = "Редакция на превозно средство";
+}
+
+<h1>Редакция: @Model.Brand @Model.Model</h1>
+
+<form method="post" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]">
+    <partial name="_VehicleForm" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Запиши</button>
+        <a class="btn btn-link" asp-action="Index">Отказ</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

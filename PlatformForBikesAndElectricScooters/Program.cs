@@ -1,4 +1,6 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using PlatformForBikesAndElectricScooters.Data;
 using PlatformForBikesAndElectricScooters.Models;
@@ -38,6 +40,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Prices are entered and read with a dot (3.50) on every computer, whatever its regional settings.
+var invariantCulture = CultureInfo.InvariantCulture;
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(invariantCulture),
+    SupportedCultures = [invariantCulture],
+    SupportedUICultures = [invariantCulture]
+});
+
 app.UseHttpsRedirection();
 app.UseRouting();
 
@@ -45,6 +56,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Vehicles}/{action=Index}/{id?}")
+    .WithStaticAssets();
 
 app.MapControllerRoute(
     name: "default",

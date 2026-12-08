@@ -1,0 +1,42 @@
+@model List<Vehicle>
+@{
+    ViewData["Title"] = "Управление на превозни средства";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Превозни средства</h1>
+    <a class="btn btn-primary" asp-action="Create">Добави</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Превозно средство</th>
+                <th>Тип</th>
+                <th>Цена на час</th>
+                <th>Батерия</th>
+                <th>Станция</th>
+                <th>Наличен</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vehicle in Model)
+            {
+                <tr>
+                    <td>@vehicle.Brand @vehicle.Model</td>
+                    <td>@vehicle.Type.GetDisplayName()</td>
+                    <td>@vehicle.PricePerHour.ToString("0.00") лв.</td>
+                    <td>@(vehicle.BatteryLevel.HasValue ? vehicle.BatteryLevel + "%" : "–")</td>
+                    <td>@(vehicle.Station?.Name ?? "в движение")</td>
+                    <td>@(vehicle.IsAvailable ? "Да" : "Не")</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@vehicle.Id">Редактирай</a>
+                        <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@vehicle.Id">Изтрий</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
