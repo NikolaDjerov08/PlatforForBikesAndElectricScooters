@@ -1,8 +1,71 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model PlatformForBikesAndElectricScooters.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Начало";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="p-4 p-md-5 mb-4 bg-body-tertiary rounded-3">
+    <h1 class="display-5 fw-bold">Велосипеди и тротинетки под наем</h1>
+    <p class="lead col-md-9">
+        Намерете свободно превозно средство на станция близо до вас, наемете го с един клик
+        и го върнете на която и да е станция. Плащате само за минутите, в които карате.
+    </p>
+    <a class="btn btn-primary btn-lg" asp-controller="Vehicles" asp-action="Index" asp-route-OnlyAvailable="true">Виж свободните</a>
+    <a class="btn btn-outline-secondary btn-lg ms-2" asp-controller="Stations" asp-action="Index">Станции</a>
+</section>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md-3">
+        <div class="border rounded-3 p-3 h-100">
+            <div class="fs-2 fw-bold">@Model.StationsCount</div>
+            <div class="text-muted">станции</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="border rounded-3 p-3 h-100">
+            <div class="fs-2 fw-bold">@Model.AvailableVehiclesCount</div>
+            <div class="text-muted">свободни превозни средства</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="border rounded-3 p-3 h-100">
+            <div class="fs-2 fw-bold">@Model.CompletedRentalsCount</div>
+            <div class="text-muted">приключени наема</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="border rounded-3 p-3 h-100">
+            <div class="fs-2 fw-bold">@(Model.AverageRating.HasValue ? Model.AverageRating.Value.ToString("0.0") + " ★" : "–")</div>
+            <div class="text-muted">средна оценка</div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4">Как работи</h2>
+<ol class="list-group list-group-numbered mb-4">
+    <li class="list-group-item">Регистрирайте се или влезте в профила си.</li>
+    <li class="list-group-item">Изберете свободен велосипед или тротинетка от каталога.</li>
+    <li class="list-group-item">Натиснете „Наеми“ и тръгвайте.</li>
+    <li class="list-group-item">Върнете го на станция със свободно място и вижте цената.</li>
+    <li class="list-group-item">Оценете наема в „Моите наеми“.</li>
+</ol>
+
+<h2 class="h4">Станции</h2>
+<div class="row g-3">
+    @foreach (var station in Model.Stations)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="h6 card-title">
+                        <a asp-controller="Stations" asp-action="Details" asp-route-id="@station.Id">@station.Name</a>
+                    </h3>
+                    <p class="card-text text-muted small mb-2">@station.Address</p>
+                    <span class="badge @(station.AvailableVehicles > 0 ? "text-bg-success" : "text-bg-secondary")">
+                        Свободни: @station.AvailableVehicles
+                    </span>
+                    <span class="text-muted small ms-1">капацитет @station.Capacity</span>
+                </div>
+            </div>
+        </div>
+    }
 </div>
