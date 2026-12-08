@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PlatformForBikesAndElectricScooters.Data;
+using PlatformForBikesAndElectricScooters.Models;
+using PlatformForBikesAndElectricScooters.Models.Enums;
+using PlatformForBikesAndElectricScooters.Models.ViewModels;
 using PlatformForBikesAndElectricScooters.Services;
 
 namespace PlatformForBikesAndElectricScooters.Controllers;
@@ -67,5 +70,70 @@ public class RentalsController : Controller
 
         TempData["Success"] = $"Превозното средство е върнато. Цена на наема: {result.Rental!.TotalPrice:0.00} лв.";
         return RedirectToAction(nameof(Active));
+    }
+
+    public async Task<IActionResult> Review(int id)
+    {
+        var rental = await GetReviewableRentalAsync(id);
+        if (rental == null)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        ViewBag.Rental = rental;
+        return View(new ReviewFormModel());
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Review(int id, ReviewFormModel model)
+    {
+        var rental = await GetReviewableRentalAsync(id);
+        if (rental == null)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        if (!ModelState.IsValid)
+        {
+            ViewBag.Rental = rental;
+            return View(model);
+        }
+
+        context.Reviews.Add(new Review
+        {
+            RentalId = rental.Id,
+            Rating = model.Rating!.Value,
+            Comment = string.IsNullOrWhiteSpace(model.Comment) ? null : model.Comment.Trim(),
+            CreatedOn = DateTime.UtcNow,
+        });
+        await context.SaveChangesAsync();
+
+        TempData["Success"] = "Благодарим за отзива!";
+        return RedirectToAction(nameof(Index));
+    }
+
+    // Only the owner of a completed rental without a review can leave one.
+    private async Task<Rental?> GetReviewableRentalAsync(int rentalId)
+    {
+        var rental = await context.Rentals
+            .Include(r => r.Vehicle)
+            .Include(r => r.Review)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(r => r.Id == rentalId && r.UserId == UserId);
+
+        if (rental == null || rental.Status != RentalStatus.Completed)
+        {
+            TempData["Error"] = "Можете да оцените само свой приключен наем.";
+            return null;
+        }
+
+        if (rental.Review != null)
+        {
+            TempData["Error"] = "Вече сте оценили този наем.";
+            return null;
+        }
+
+        return rental;
     }
 }

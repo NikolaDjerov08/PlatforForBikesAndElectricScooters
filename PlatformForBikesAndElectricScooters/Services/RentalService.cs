@@ -28,6 +28,7 @@ public class RentalService : IRentalService
             .Include(r => r.Vehicle)
             .Include(r => r.StartStation)
             .Include(r => r.EndStation)
+            .Include(r => r.Review)
             .AsNoTracking()
             .Where(r => r.UserId == userId)
             .OrderByDescending(r => r.StartTime)

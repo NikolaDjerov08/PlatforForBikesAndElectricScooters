@@ -72,6 +72,14 @@ public class VehiclesController : Controller
             return NotFound();
         }
 
+        ViewBag.Reviews = await context.Reviews
+            .Include(r => r.Rental)
+                .ThenInclude(r => r.User)
+            .AsNoTracking()
+            .Where(r => r.Rental.VehicleId == id)
+            .OrderByDescending(r => r.CreatedOn)
+            .ToListAsync();
+
         return View(vehicle);
     }
 }

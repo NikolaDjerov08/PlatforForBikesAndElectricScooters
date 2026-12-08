@@ -60,4 +60,36 @@
     }
 }
 
+@{
+    var reviews = (List<Review>)ViewBag.Reviews;
+}
+
+<h2 class="h4 mt-4">Отзиви</h2>
+@if (reviews.Count == 0)
+{
+    <p class="text-muted">Все още няма отзиви за това превозно средство.</p>
+}
+else
+{
+    <p>
+        Средна оценка: <strong>@reviews.Average(r => r.Rating).ToString("0.0")</strong> / 5
+        <span class="text-muted">(@reviews.Count @(reviews.Count == 1 ? "отзив" : "отзива"))</span>
+    </p>
+    <ul class="list-group mb-3">
+        @foreach (var review in reviews)
+        {
+            var user = review.Rental.User;
+            var name = string.IsNullOrWhiteSpace(user.FirstName) ? "Потребител" : user.FirstName;
+            <li class="list-group-item">
+                <span class="text-warning">@(new string('★', review.Rating))</span><span class="text-body-tertiary">@(new string('★', 5 - review.Rating))</span>
+                <span class="text-muted small ms-2">@name · @review.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")</span>
+                @if (!string.IsNullOrEmpty(review.Comment))
+                {
+                    <div class="mt-1">@review.Comment</div>
+                }
+            </li>
+        }
+    </ul>
+}
+
 <a asp-action="Index">&larr; Всички превозни средства</a>

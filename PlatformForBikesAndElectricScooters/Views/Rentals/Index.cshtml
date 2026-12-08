@@ -36,6 +36,7 @@ else
                     <th>Продължителност</th>
                     <th>Цена</th>
                     <th>Статус</th>
+                    <th>Отзив</th>
                 </tr>
             </thead>
             <tbody>
@@ -55,6 +56,16 @@ else
                             <span class="badge @(rental.Status == RentalStatus.Active ? "text-bg-primary" : rental.Status == RentalStatus.Completed ? "text-bg-success" : "text-bg-secondary")">
                                 @rental.Status.GetDisplayName()
                             </span>
+                        </td>
+                        <td>
+                            @if (rental.Review != null)
+                            {
+                                <span class="text-warning" title="@rental.Review.Comment">@(new string('★', rental.Review.Rating))</span>
+                            }
+                            else if (rental.Status == RentalStatus.Completed)
+                            {
+                                <a class="btn btn-outline-primary btn-sm" asp-action="Review" asp-route-id="@rental.Id">Оцени</a>
+                            }
                         </td>
                     </tr>
                 }
