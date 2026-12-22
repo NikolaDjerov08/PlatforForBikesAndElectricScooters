@@ -1,0 +1,81 @@
+@model RentalListViewModel
+@{
+    ViewData["Title"] = "Всички наеми";
+}
+
+<partial name="_AdminNav" />
+
+<h1 class="mb-3">Наеми</h1>
+
+<form method="get" asp-action="Index" class="row g-3 align-items-end mb-4">
+    <div class="col-md-4">
+        <label asp-for="Search" class="form-label"></label>
+        <input asp-for="Search" class="form-control" placeholder="Имейл, марка или модел" />
+    </div>
+    <div class="col-md-2">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<RentalStatus>()" class="form-select">
+            <option value="">Всички</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="From" class="form-label"></label>
+        <input asp-for="From" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label asp-for="To" class="form-label"></label>
+        <input asp-for="To" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Филтър</button>
+        <a class="btn btn-link" asp-action="Index">Изчисти</a>
+    </div>
+    <div asp-validation-summary="All" class="text-danger"></div>
+</form>
+
+@if (Model.Rentals.Count == 0)
+{
+    <p class="text-muted">Няма намерени наеми.</p>
+}
+else
+{
+    <p class="text-muted">
+        Наеми: @Model.Rentals.Count · Активни: @Model.ActiveCount · Приходи: @Model.Revenue.ToString("0.00") лв.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Потребител</th>
+                    <th>Превозно средство</th>
+                    <th>От</th>
+                    <th>До</th>
+                    <th>Начало</th>
+                    <th>Край</th>
+                    <th>Цена</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rental in Model.Rentals)
+                {
+                    <tr>
+                        <td>@rental.User.Email</td>
+                        <td>@rental.Vehicle.Brand @rental.Vehicle.Model</td>
+                        <td>@rental.StartStation.Name</td>
+                        <td>@(rental.EndStation?.Name ?? "–")</td>
+                        <td>@rental.StartTime.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@(rental.EndTime?.ToLocalTime().ToString("dd.MM.yyyy HH:mm") ?? "–")</td>
+                        <td>@(rental.TotalPrice.HasValue ? rental.TotalPrice.Value.ToString("0.00") + " лв." : "–")</td>
+                        <td>
+                            <span class="badge @(rental.Status == RentalStatus.Active ? "text-bg-primary" : rental.Status == RentalStatus.Completed ? "text-bg-success" : "text-bg-secondary")">
+                                @rental.Status.GetDisplayName()
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
