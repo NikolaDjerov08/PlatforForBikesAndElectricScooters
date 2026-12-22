@@ -1,0 +1,47 @@
+@model List<Review>
+@{
+    ViewData["Title"] = "Управление на отзиви";
+}
+
+<partial name="_AdminNav" />
+
+<h1 class="mb-3">Отзиви</h1>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Все още няма отзиви.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Потребител</th>
+                    <th>Превозно средство</th>
+                    <th>Оценка</th>
+                    <th>Коментар</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var review in Model)
+                {
+                    <tr>
+                        <td>@review.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                        <td>@review.Rental.User.Email</td>
+                        <td>
+                            <a asp-area="" asp-controller="Vehicles" asp-action="Details" asp-route-id="@review.Rental.VehicleId">@review.Rental.Vehicle.Brand @review.Rental.Vehicle.Model</a>
+                        </td>
+                        <td class="text-nowrap">@review.Rating / 5</td>
+                        <td class="text-break">@(review.Comment ?? "–")</td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@review.Id">Изтрий</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

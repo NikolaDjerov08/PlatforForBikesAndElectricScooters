@@ -1,0 +1,20 @@
+@model Review
+@{
+    ViewData["Title"] = "Изтриване на отзив";
+}
+
+<h1>Изтриване</h1>
+
+<p>
+    Сигурни ли сте, че искате да изтриете отзива на <strong>@Model.Rental.User.Email</strong>
+    за @Model.Rental.Vehicle.Brand @Model.Rental.Vehicle.Model?
+</p>
+<blockquote class="border-start ps-3 text-break">
+    <div>Оценка: @Model.Rating / 5</div>
+    <div>@(Model.Comment ?? "Без коментар")</div>
+</blockquote>
+
+<form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+    <button type="submit" class="btn btn-danger">Изтрий</button>
+    <a class="btn btn-link" asp-action="Index">Отказ</a>
+</form>
